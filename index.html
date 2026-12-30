@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR,Devil — Full-Stack Developer</title>
+<meta name="description" content="Portfolio of MR,Devil — full-stack developer building real-time, AI-powered web apps: Pharmacy Live, Krikbuzz Live, Tomato Live.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+<style>
+  :root{
+    --bg:#070b14; --card:#0e1626; --card2:#111c31; --text:#e8eefc; --muted:#9fb0d0;
+    --accent:#6c8cff; --accent2:#b46cff; --green:#2ee6a8; --border:#1d2a47;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .glow{position:fixed;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;pointer-events:none}
+  .glow.a{width:480px;height:480px;background:#2743c7;top:-160px;left:-120px}
+  .glow.b{width:420px;height:420px;background:#6d28b8;top:40%;right:-160px}
+  header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(7,11,20,.75);border-bottom:1px solid var(--border);z-index:10}
+  nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+  .logo{font-weight:800;font-size:1.15rem}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .links{display:flex;gap:22px;font-size:.95rem;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  main{max-width:1080px;margin:auto;padding:0 20px}
+  .hero{padding:84px 0 56px;display:flex;gap:36px;align-items:center;flex-wrap:wrap}
+  .hero img{width:150px;height:150px;border-radius:50%;border:3px solid var(--accent);object-fit:cover}
+  .hero .txt{flex:1;min-width:280px}
+  .badge{display:inline-block;padding:4px 14px;border:1px solid var(--border);border-radius:999px;color:var(--green);font-size:.85rem;margin-bottom:14px;background:var(--card)}
+  h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.12}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:1.12rem;margin:14px 0 24px;max-width:620px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:11px 22px;border-radius:12px;font-weight:600;border:1px solid var(--border);background:var(--card)}
+  .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:#fff}
+  .btn:hover{transform:translateY(-2px)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:10px 0 20px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;text-align:center}
+  .stat b{font-size:1.6rem;display:block}
+  .stat span{color:var(--muted);font-size:.88rem}
+  section{padding:44px 0}
+  h2{font-size:1.9rem;margin-bottom:8px}
+  .sec-sub{color:var(--muted);margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:18px;padding:24px;transition:.25s}
+  .card:hover{transform:translateY(-5px);border-color:var(--accent)}
+  .card .icon{font-size:2rem;margin-bottom:10px}
+  .card h3{font-size:1.3rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.97rem;margin-bottom:14px}
+  .card ul{list-style:none;margin-bottom:16px}
+  .card li{color:var(--muted);font-size:.92rem;padding-left:20px;position:relative;margin-bottom:4px}
+  .card li::before{content:'▸';position:absolute;left:2px;color:var(--green)}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:.78rem;padding:3px 11px;border-radius:999px;background:#16233f;color:#a9c2ff;border:1px solid var(--border)}
+  .card .watch{display:inline-block;margin-top:16px;color:var(--accent);font-weight:600;font-size:.93rem}
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{padding:9px 18px;background:var(--card);border:1px solid var(--border);border-radius:999px;font-weight:600}
+  .about{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px;color:var(--muted);font-size:1.05rem}
+  .about b{color:var(--text)}
+  .cta{text-align:center;background:linear-gradient(140deg,#13224a,#2a1450);border:1px solid var(--border);border-radius:22px;padding:46px 24px}
+  .cta h2{margin-bottom:10px}
+  .cta p{color:var(--muted);margin-bottom:24px}
+  footer{border-top:1px solid var(--border);padding:26px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+  @media(max-width:640px){.links{display:none}.hero{padding-top:52px;text-align:center;justify-content:center}.sub{margin-inline:auto}.btns{justify-content:center}}
+</style>
+</head>
+<body>
+<div class="glow a"></div><div class="glow b"></div>
+
+<header>
+  <nav>
+    <div class="logo">MR,<span>Devil</span></div>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <img src="https://avatars.githubusercontent.com/u/229206049?v=4" alt="MR,Devil profile photo">
+    <div class="txt">
+      <div class="badge">● Open to building projects</div>
+      <h1>Hi, I'm <span class="grad">MR,Devil</span><br>Full-Stack Developer</h1>
+      <p class="sub">I build real-time, AI-powered web apps — live cricket centres, order dispatch &amp; tracking, and complete medical-store systems. Code. Build. Repeat.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View My Projects</a>
+        <a class="btn" href="https://github.com/Harsh-singh62" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.instagram.com/hk_dev666" target="_blank" rel="noopener">Instagram @hk_dev666</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>4+</b><span>Projects built</span></div>
+    <div class="stat"><b>3</b><span>Full-stack live systems</span></div>
+    <div class="stat"><b>Real-time</b><span>WebSocket · SSE · Live tracking</span></div>
+    <div class="stat"><b>AI</b><span>Chatbots · Commentary · Support</span></div>
+  </div>
+
+  <section id="projects">
+    <h2>🚀 My Projects</h2>
+    <p class="sec-sub">Real products, built end to end — frontend, backend, database, and AI.</p>
+    <div class="grid">
+
+      <!-- PROJECTS: naya project yahan add hoga -->
+      <article class="card">
+        <div class="icon">💊</div>
+        <h3>Pharmacy Live</h3>
+        <p>A complete medical-store system — customers order medicines online, the store manages stock, bills and customers from one admin panel.</p>
+        <ul>
+          <li>Online ordering with 50 km location gate</li>
+          <li>Automatic stock updates on every bill</li>
+          <li>Unique customer IDs, refill reminders</li>
+          <li>AI Health Consultant chatbot</li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">AI Chatbot</span></div>
+        <a class="watch" href="https://www.instagram.com/reel/DhkwPciOb8Q/" target="_blank" rel="noopener">▶ Watch the demo reel</a>
+      </article>
+
+      <article class="card">
+        <div class="icon">🏏</div>
+        <h3>Krikbuzz Live</h3>
+        <p>A real-time cricket match centre — live scores ball by ball, AI commentary, predictions and fan chat, all updating live.</p>
+        <ul>
+          <li>Ball-by-ball live scoreboard (WebSocket)</li>
+          <li>AI commentary &amp; “Ask the Match”</li>
+          <li>Predictions with leaderboard</li>
+          <li>Fan chat with moderation</li>
+        </ul>
+        <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">WebSocket</span><span class="tag">AI Commentary</span></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🍅</div>
+        <h3>Tomato Live</h3>
+        <p>An order dispatch &amp; live tracking platform — orders are assigned to riders automatically and tracked live on the map.</p>
+        <ul>
+          <li>Smart rider dispatch, zero double-assignments</li>
+          <li>Live map tracking with ETA (SSE)</li>
+          <li>Customer, restaurant, rider &amp; admin panels</li>
+          <li>AI support assistant</li>
+        </ul>
+        <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">SSE</span><span class="tag">Live Tracking</span></div>
+      </article>
+
+      <article class="card">
+        <div class="icon">🌹</div>
+        <h3>Blooming Rose Animation</h3>
+        <p>A creative-coding piece — a dark-red rose that blooms on screen, recreated in many styles: particles, stars, hearts, neon and flames.</p>
+        <ul>
+          <li>Canvas particle animation</li>
+          <li>Multiple visual styles</li>
+          <li>HTML/JS and Python versions</li>
+        </ul>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Python</span><span class="tag">Creative Coding</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>🛠️ Skills</h2>
+    <p class="sec-sub">The stack behind my projects.</p>
+    <div class="skills">
+      <span class="skill">JavaScript</span><span class="skill">React</span><span class="skill">Node.js</span>
+      <span class="skill">Express</span><span class="skill">MongoDB</span><span class="skill">REST APIs</span>
+      <span class="skill">WebSocket</span><span class="skill">Server-Sent Events</span><span class="skill">AI Integration</span>
+      <span class="skill">HTML / CSS</span><span class="skill">Python</span><span class="skill">Git &amp; GitHub</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>👋 About Me</h2>
+    <p class="sec-sub">Developer by passion, builder by habit.</p>
+    <div class="about">
+      I'm <b>MR,Devil</b>, a full-stack developer who loves turning ideas into working products.
+      From a <b>live cricket centre with AI commentary</b> to a <b>complete pharmacy system</b> that a real
+      medical store can run on — I build the whole thing: UI, backend, database, real-time updates and AI features.
+      I share my builds as coding reels on Instagram <b>@hk_dev666</b>.
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta">
+      <h2>💬 Want a project like these?</h2>
+      <p>Medical store, live app, or your own idea — message me and let's build it.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="https://www.instagram.com/hk_dev666" target="_blank" rel="noopener">DM on Instagram</a>
+        <a class="btn" href="https://github.com/Harsh-singh62" target="_blank" rel="noopener">See my GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 MR,Devil · Built with code, hosted on GitHub Pages · <a href="https://www.instagram.com/hk_dev666" target="_blank" rel="noopener">@hk_dev666</a>
+</footer>
+</body>
+</html>
